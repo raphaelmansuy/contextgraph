@@ -1,17 +1,24 @@
 # Knowledge graphs for enterprise AI
 
-**[Read the interactive guide](https://raphaelmansuy.github.io/contextgraph/)** · [Download the PowerPoint](https://raphaelmansuy.github.io/contextgraph/Knowledge-Graphs-for-Enterprise-AI.pptx) (23 slides) · [Browse the code](examples/)
+**[Read the interactive guide](https://raphaelmansuy.github.io/contextgraph/)** · [Download the companion PowerPoint](https://raphaelmansuy.github.io/contextgraph/Knowledge-Graphs-for-Enterprise-AI.pptx) (23 slides) · [Browse the code](examples/)
 
 **Can a sales rep offer 15% off when the policy says 10%?** A search finds the policy. To answer for this customer, an AI assistant also needs to find the approval, check which renewal it covers and confirm that it still applies.
 
 [![Open the guide. A customer connects to a renewal, a policy, a decision and the employee who made it.](assets/guide.png)](https://raphaelmansuy.github.io/contextgraph/)
 
-Follow one fictional customer, Northstar, from the first request to a decision a reviewer can check. The guide takes about **30 minutes**. All the diagrams, experiments and quiz questions work in your browser without an account, database or API key.
+Follow one fictional customer, Northstar, from the first request to a decision a reviewer can check. The guide takes about **40 minutes**. All the diagrams, experiments and quiz questions work in your browser without an account, database or API key.
 
-## Try two experiments
+## How two agents use the same policy
+
+[![A chat assistant and a graph application consult one approved reference.](assets/shared-context.webp)](https://raphaelmansuy.github.io/contextgraph/#unity)
+
+[Chapter 9](https://raphaelmansuy.github.io/contextgraph/#unity) follows a renewal through **Databricks Unity Ontology**. See how OntoRank weighs sources, how an agent reads a pricing Page over MCP and why it still needs to check the approval register. The [Latent Space interview](https://latent.space/p/databricks-unity-ontology/) inspired this chapter. The guide links to the product documentation and distinguishes the managed service from the open-source prototype.
+
+## Try three experiments
 
 1. **[Break a link](https://raphaelmansuy.github.io/contextgraph/#retrievaltest).** Choose **Follow verified links**, then clear **Keep the D-8 → INC-7 link**. Every record the assistant found is still relevant, but it missed the incident that explains the exception. In this example, precision stays at 100% while recall falls to 75%.
 2. **[Replay the decision](https://raphaelmansuy.github.io/contextgraph/#audit).** Keep the decision date at June 20. Change the cutoff for new records from June 20 to June 22. A correction arrived on the 22nd saying the approval had ended on the 18th. See why the same request now needs a reviewer.
+3. **[Change the caller’s access](https://raphaelmansuy.github.io/contextgraph/#unitylab).** Switch assistants, then select **Policy only**. Both assistants know the 10% rule. Without access to approvals, neither can verify an exception. Restore access and switch to R-43 to see why the original approval cannot transfer.
 
 ## Choose a chapter
 
@@ -25,8 +32,9 @@ Follow one fictional customer, Northstar, from the first request to a decision a
 | 06 · [AI agents](https://raphaelmansuy.github.io/contextgraph/#enterprise) | What can the assistant draft, and when should it ask for help? |
 | 07 · [GraphRAG workshop](https://raphaelmansuy.github.io/contextgraph/#workshop) | How do we trace a wrong answer back to missing evidence? |
 | 08 · [Business cases](https://raphaelmansuy.github.io/contextgraph/#cases) | How have LinkedIn, Arhasi and Blitzy used graphs in their work? |
+| 09 · [Databricks Unity Ontology](https://raphaelmansuy.github.io/contextgraph/#unity) | What should two agents agree on, and when should their answers differ? |
 
-Finish with the [seven-question quiz](https://raphaelmansuy.github.io/contextgraph/#review) or explore the [reading list](https://raphaelmansuy.github.io/contextgraph/#resources), including *GraphRAG: The Definitive Guide* and *Agentic GraphRAG*. The December 2026 edition distinguishes research findings from vendor reports and fictional exercises.
+Finish with the [ten-question quiz](https://raphaelmansuy.github.io/contextgraph/#review) or explore the [reading list](https://raphaelmansuy.github.io/contextgraph/#resources), including *GraphRAG: The Definitive Guide* and *Agentic GraphRAG*. The December 2026 edition distinguishes research findings from vendor reports and fictional exercises.
 
 ## Run the examples
 
@@ -37,9 +45,10 @@ git clone https://github.com/raphaelmansuy/contextgraph.git
 cd contextgraph
 python3 examples/rank.py
 python3 examples/replay.py
+python3 examples/scope.py
 ```
 
-Both scripts use only the Python standard library. [rank.py](examples/rank.py) uses two hand-picked numbers per record to explain similarity. The policy ranks first with a score of `0.98`. [replay.py](examples/replay.py) checks dates, permissions and renewal IDs. Expect `6 checks passed`.
+All three scripts use only the Python standard library. [rank.py](examples/rank.py) uses two hand-picked numbers per record to explain similarity. The policy ranks first with a score of `0.98`. [replay.py](examples/replay.py) checks dates, permissions and renewal IDs. Expect `6 checks passed`. [scope.py](examples/scope.py) tests which approvals apply to an offer. Expect `6 scope checks passed`.
 
 ### Optional Neo4j lab
 
